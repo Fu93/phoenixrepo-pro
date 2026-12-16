@@ -66,10 +66,6 @@ flowchart LR
 
 The judge is `scripts/judge_repo.py`. Quote checks stay in `app/agents/relevance.py`. The hosted client is `pro/hosted.py`. It calls the existing `NvidiaDirect` adapter. Gemini is a second HTTP call, not a replacement for the quote check. The trace hash is still `app/trace_log.py`: SHA-256 of the canonical JSON line, chained by `prev_hash`. The trace page recomputes that hash in the browser.
 
-## Screenshots
-
-These are the shots to take once the service is up. They are not in the repo.
-
 1. Home, empty URL field, demo mode, three example chips.
 2. Live progress while a keyed run is scoring.
 3. Permalink for SelfDB: ALREADY_EXISTS, the Para quote, the run hash.
