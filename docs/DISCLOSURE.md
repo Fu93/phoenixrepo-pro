@@ -28,9 +28,9 @@ New code, not present at the tag:
 - `scripts/pro_generate_examples.py` and `scripts/disclosure_stats.sh`.
 - `GET /` and `GET /healthz`. `POST /judge` is unchanged and still requires a Nightshift token.
 - `render.yaml`, `docs/RENDER.md`, and this file.
-- The README section that introduces PhoenixRepo Pro. The older README text is still in the file so the recorded claims stay checkable.
+- The README section that introduces PhoenixRepo Pro. The [technical reference](REFERENCE.md) preserves the original submission and its measured claims.
 - Tests under `tests/pro/`.
-- Three examples recorded live during the window, on 17 Nov 2026 (below), and `scripts/pro_add_live_example.py`, which packs one.
+- Four packed examples recorded live during the window, on 17 Nov 2026 (below), and `scripts/pro_add_live_example.py`, which packs one.
 - A small optional `relevance_client` argument on `judge()`, and `GEMINI_API_KEY` on settings so a Gemini key is redacted from traces.
 
 `judge()` still runs the pre-existing scorer. The new hosted client is passed in. It does not replace the quote checks.
@@ -48,7 +48,7 @@ Pre-existing engine files were also edited inside the window, so they are not ne
 
 ## Examples recorded during the window
 
-Three examples were judged live on 17 Nov 2026 (builds `59c9bc7` and `867f5b0`) with the hosted NVIDIA path, and packed with `scripts/pro_add_live_example.py`. They are listed first on the Pro page and carry the label "Recorded 17 Nov 2026, during SLAY HACKS". The older three stay below them.
+The [current catalogue](../pro/examples/) contains four examples recorded on 17 Nov 2026 with the hosted NVIDIA path. The build history below records which runs were replaced. They are listed first on the Pro page and carry the label "Recorded 17 Nov 2026, during SLAY HACKS". The older three stay below them.
 
 | id | repository | verdict | model calls | wall time |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ None of the six came back ALREADY_EXISTS, and neither did the five runs on `867f
 
 Each packed trace passes `python scripts/verify_trace.py pro/examples/traces/<id>.jsonl --expected-run-hash <run_hash>`. Nothing in the stored JSON was edited by hand.
 
-`scripts/disclosure_stats.sh` prints four counts: everything, code and tests with the packed examples and `data` excluded, the three 17 Nov examples with their traces, and the older packed examples plus data fixtures. The older packed traces are old engine output. The new code and the new tests are the other count.
+`scripts/disclosure_stats.sh` prints four counts: everything, code and tests with the packed examples and `data` excluded, the four 17 Nov examples with their traces, and the older packed examples plus data fixtures. The older packed traces are old engine output. The new code and the new tests are the other count.
 
 ### Build `10c84b8` (yes/no overlap rubric), six runs, 17 Nov 2026
 
