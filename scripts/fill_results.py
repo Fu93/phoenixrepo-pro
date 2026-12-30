@@ -2,7 +2,7 @@
 """Write the scored numbers into the judge-facing docs from one eval report and its traces.
 
     python scripts/fill_results.py logs/eval-nemotron-v3.json            # print what would be written
-    python scripts/fill_results.py logs/eval-nemotron-v3.json --write    # write README.md and the draft
+    python scripts/fill_results.py logs/eval-nemotron-v3.json --write    # write docs/REFERENCE.md and the draft
 
 Every number comes from the report written by scripts/eval_gate1.py and from the trace file
 of each judged case (logs/trace-<run_id>.jsonl), checked with scripts/verify_trace.py. A slot
@@ -32,7 +32,8 @@ from scripts.verify_trace import nemotron_report, verify  # noqa: E402
 
 PROTAGONIST = "DSRegoitia/CalendarSyncProject"
 SKELETON = "62a1540"
-TARGETS = (ROOT / "README.md", ROOT / "docs" / "SUBMISSION_DRAFT.md")
+REFERENCE = ROOT / "docs" / "REFERENCE.md"
+TARGETS = (REFERENCE, ROOT / "docs" / "SUBMISSION_DRAFT.md")
 
 
 def _cell(text: Any, limit: int = 110) -> str:
@@ -483,7 +484,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("report", type=Path)
     ap.add_argument("--labels", type=Path, default=LABELS)
     ap.add_argument("--logs", type=Path, default=ROOT / "logs")
-    ap.add_argument("--write", action="store_true", help="Write README.md and docs/SUBMISSION_DRAFT.md.")
+    ap.add_argument("--write", action="store_true", help="Write docs/REFERENCE.md and docs/SUBMISSION_DRAFT.md.")
     args = ap.parse_args(argv)
     report = json.loads(args.report.read_text(encoding="utf-8"))
     labels = json.loads(args.labels.read_text(encoding="utf-8"))
@@ -493,7 +494,7 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError:
         source = args.report.as_posix()
     for target in TARGETS:
-        values = slots(data, source, readme=target.name == "README.md")
+        values = slots(data, source, readme=target == REFERENCE)
         if args.write:
             text, done = apply(target.read_text(encoding="utf-8"), values)
             with open(target, "w", encoding="utf-8", newline="\n") as handle:  # LF on Windows too

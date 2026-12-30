@@ -69,7 +69,7 @@ def test_fill_writes_only_verified_numbers(tmp_path: Path):
 
 
 def _readme_slot(name: str) -> str:
-    text = (fr.ROOT / "README.md").read_text(encoding="utf-8")
+    text = fr.REFERENCE.read_text(encoding="utf-8")
     begin = f"<!-- BEGIN numbers: {name} -->\n"
     end = f"\n<!-- END numbers: {name} -->"
     start = text.index(begin) + len(begin)
@@ -77,7 +77,7 @@ def _readme_slot(name: str) -> str:
 
 
 def test_provider_split_dry_run_matches_readme_on_committed_v3(tmp_path: Path, capsys):
-    """Dry-run only. Do not pass --write; the README slot is the expected text."""
+    """Dry-run only. Do not pass --write; the reference slot is the expected text."""
 
     labels = json.loads((fr.ROOT / "data" / "eval" / "gate1_labels.json").read_text(encoding="utf-8"))
     audit = {case["repo_id"] for case in labels["cases"] if "audit" in case}
@@ -105,10 +105,10 @@ def test_provider_split_dry_run_matches_readme_on_committed_v3(tmp_path: Path, c
     assert len(results) == 16
     report = tmp_path / "eval-v3.json"
     report.write_text(json.dumps({"results": results}), encoding="utf-8")
-    readme_before = (fr.ROOT / "README.md").read_text(encoding="utf-8")
+    readme_before = fr.REFERENCE.read_text(encoding="utf-8")
     draft_before = (fr.ROOT / "docs" / "SUBMISSION_DRAFT.md").read_text(encoding="utf-8")
     assert fr.main([str(report), "--logs", str(logs)]) == 0
-    assert (fr.ROOT / "README.md").read_text(encoding="utf-8") == readme_before
+    assert fr.REFERENCE.read_text(encoding="utf-8") == readme_before
     assert (fr.ROOT / "docs" / "SUBMISSION_DRAFT.md").read_text(encoding="utf-8") == draft_before
     printed = capsys.readouterr().out.split("===== docs/SUBMISSION_DRAFT.md", 1)[0]
     body = printed.split("--- provider-split\n", 1)[1].split("\n--- ", 1)[0].strip("\n")

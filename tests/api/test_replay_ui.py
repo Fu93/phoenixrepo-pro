@@ -57,7 +57,7 @@ def test_invoice_replay_returns_steps_and_numbers_from_repo_files():
     assert verdict["verdict"] == "ALREADY_EXISTS"
     scores = (ROOT / "docs/revival/venture_scores.json").read_text(encoding="utf-8")
     prior = (ROOT / "data/real/prior_art.csv").read_text(encoding="utf-8")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "docs" / "REFERENCE.md").read_text(encoding="utf-8")
     assert verdict["reason"] in scores
     assert verdict["quote"] in prior
     assert "get a real PDF" in verdict["quote"]
@@ -175,7 +175,7 @@ def test_ui_documents_the_real_trace_import_and_keeps_sample_visible():
     assert "SAMPLE" in page
     assert "python scripts/import_replay.py logs/trace-<run_id>.jsonl --verdict path/to/scores.json" in page
     assert 'id="served-models"' in page
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "docs" / "REFERENCE.md").read_text(encoding="utf-8")
     assert "python scripts/import_replay.py logs/trace-<run_id>.jsonl --verdict path/to/scores.json" in readme
 
 

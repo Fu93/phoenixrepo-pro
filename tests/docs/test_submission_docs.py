@@ -11,11 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+LANDING = (ROOT / "README.md").read_text(encoding="utf-8")
+README = (ROOT / "docs" / "REFERENCE.md").read_text(encoding="utf-8")
 DRAFT = (ROOT / "docs" / "SUBMISSION_DRAFT.md").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "docs" / "VIDEO_SCRIPT.md").read_text(encoding="utf-8")
 CHECKLIST = (ROOT / "docs" / "HACKOS_CHECKLIST.md").read_text(encoding="utf-8")
-JUDGE_FACING = (("README", README), ("draft", DRAFT), ("video", SCRIPT))
+JUDGE_FACING = (("landing", LANDING), ("reference", README), ("draft", DRAFT), ("video", SCRIPT))
 
 ZETARIS_REPOS = ("tharani-2006/Invoice-generator-application", "SergioMendolia/ytkb")
 # zetaris_check.py calls no model, so it cannot be described as producing verdicts, and the
