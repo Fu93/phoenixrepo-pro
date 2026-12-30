@@ -1,22 +1,14 @@
 # PhoenixRepo Pro
 
-Before reviving an abandoned repository, check whether another project already solves the same problem. PhoenixRepo Pro shows the proposed verdict, its source quotation, competing tools and a replay of the decision.
+Is an abandoned repository worth bringing back? Paste a public GitHub URL to see which maintained tools solve a similar problem. PhoenixRepo Pro puts the recommendation, source quotes and alternatives side by side so you can decide what to build.
 
-[Recorded cases](pro/examples/) · [Failure analysis](docs/SCORED_RUN_AUDIT.md) · [Contribution record](docs/DISCLOSURE.md) · [Full reference and original results](docs/REFERENCE.md)
+[Explore seven recorded cases](pro/examples/) · [Review the evaluation](docs/SCORED_RUN_AUDIT.md) · [Architecture](docs/ARCHITECTURE.md) · [Full reference](docs/REFERENCE.md)
 
-## Start with a mistake
+## Follow a decision from source to recommendation
 
-Open the [invoice-generator record](data/replays/tharani-2006-invoice-generator-application/record.json). The judge recommended further work even though the human label required rejection. The [audit](docs/SCORED_RUN_AUDIT.md) explains where comparable products appeared in the evidence and why they failed to block the recommendation.
+In the [Bower replay](pro/examples/live-bower.json), the question is whether developers still need another front-end package manager. The search found **pnpm**. Follow the quoted description back to pnpm and inspect the alternatives behind the `ALREADY_EXISTS` verdict.
 
-| October v3 audit | Result |
-|---|---:|
-| Verdict within the human label's acceptable set | 10/16 |
-| False passes among required rejections | 4/5 |
-| Over-refusals among remaining cases | 1/11 |
-
-These figures describe a single historical run on a selected [audit set](data/eval/gate1_labels.json). One more case fell outside its acceptable set without becoming an outright refusal. [Verify the numbers from the recorded traces](tests/docs/test_recorded_results.py).
-
-## How it works
+Try a different case with the [invoice generator](data/replays/tharani-2006-invoice-generator-application/record.json). The system recommended further work, while the human reviewer considered the problem solved. The [case analysis](docs/SCORED_RUN_AUDIT.md) shows where existing products entered the search and how the judge weighed them.
 
 ```mermaid
 flowchart LR
@@ -27,11 +19,9 @@ flowchart LR
     E --> F[Replay for human review]
 ```
 
-A matching quotation shows where a claim came from. It cannot establish that the search found every relevant competitor. Treat a candidate as a prompt for review.
+## Run the demo
 
-## Try it locally
-
-Use Python 3.12 and leave provider keys unset for demo mode. Start with **SelfDB** and compare it with the invoice case. The [example catalogue](tests/pro/test_examples.py) distinguishes four November recordings from three older cases.
+Use Python 3.12 and leave provider keys unset to explore the recorded cases locally.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -39,10 +29,27 @@ python -m pytest -q tests/docs/test_recorded_results.py tests/pro/test_examples.
 python main.py
 ```
 
-Open [localhost](http://127.0.0.1:8000/). The recorded examples need no paid model calls. A fresh judgement requires provider configuration.
+Open [localhost](http://127.0.0.1:8000/) and select **bower/bower**. The [example catalogue](tests/pro/test_examples.py) covers four November runs and three October replays. To assess a new repository, [configure a provider](docs/REFERENCE.md).
 
-## Contribution
+## Evaluation
 
-Hao En Fu built the solo project with AI coding assistance. The original PhoenixRepo supplied the judge, quotation checks and October evaluations. The SLAY HACKS edition added the review interface, hosted provider, spending controls, caching and trace viewer. The [disclosure](docs/DISCLOSURE.md) separates those changes from the earlier work.
+The [October audit](docs/SCORED_RUN_AUDIT.md) compares one v3 run with human judgements on [16 selected repositories](data/eval/gate1_labels.json). The [verification test](tests/docs/test_recorded_results.py) recomputes the results from the recorded decisions.
 
-[Architecture](docs/ARCHITECTURE.md) · [Judging guide](docs/JUDGES.md) · [Licence](LICENSE)
+<details>
+<summary>View agreement and error counts for the 16 cases</summary>
+
+| October v3 audit | Result |
+|---|---:|
+| Verdict within the human label's acceptable set | 10/16 |
+| False passes among required rejections | 4/5 |
+| Over-refusals among remaining cases | 1/11 |
+
+The remaining disagreement was CalendarSync. The judge returned `NEEDS_PRIOR_ART`, while the human label allowed `CANDIDATE` or `NEEDS_REVIEW`.
+
+</details>
+
+## What I built
+
+I developed PhoenixRepo Pro solo with AI coding tools. For SLAY HACKS, I added the review interface, replay viewer, hosted provider, spending controls and cache to the original PhoenixRepo evaluation engine.
+
+[Contribution history](docs/DISCLOSURE.md) · [Judging guide](docs/JUDGES.md) · [Licence](LICENSE)
